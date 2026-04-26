@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jaysonliang.com/</loc>
-    <lastmod>2025-11-23T00:00:00+08:00</lastmod>
+    <lastmod>2026-04-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jaysonliang.com/now.html</loc>
-    <lastmod>2025-11-23T00:00:00+08:00</lastmod>
+    <loc>https://jaysonliang.com/now/</loc>
+    <lastmod>2026-04-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jaysonliang.com/blog/posts.html</loc>
-    <lastmod>2025-11-23T00:00:00+08:00</lastmod>
+    <lastmod>2026-04-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jaysonliang.com/blog/why_2024_sucks_for_junior_devs.html</loc>
-    <lastmod>2025-11-23T00:00:00+08:00</lastmod>
+    <lastmod>2024-07-01</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

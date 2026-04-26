@@ -1,125 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Posts | Jayson Liang</title>
+    <title>Jayson Liang's Blog Posts | Articles on Software Engineering</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="A catalogue of all blog posts and articles by Jayson Liang."
-    />
+    <meta name="description" content="A catalogue of blog posts and articles by Jayson Liang on software engineering, career, and life in general." />
     <meta name="author" content="Jayson Liang, 梁晉偉" />
+    <meta name="keywords" content="Jayson Liang, Blog, Software Engineering, Career, Junior Developers, Tech Industry" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jaysonliang.com/blog/posts.html" />
+    <link rel="icon" href="../img/favicon.ico" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Jayson Liang's Blog Posts" />
+    <meta property="og:description" content="A catalogue of blog posts and articles by Jayson Liang on software engineering, career, and life." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jaysonliang.com/blog/posts.html" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Jayson Liang's Blog Posts" />
+    <meta name="twitter:description" content="Blog posts and articles by Jayson Liang on software engineering, career, and life." />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Blog Posts",
+      "url": "https://jaysonliang.com/blog/posts.html",
+      "author": {
+        "@type": "Person",
+        "name": "Jayson Liang",
+        "url": "https://jaysonliang.com/"
+      }
+    }
+    </script>
 
     <link rel="stylesheet" href="../style.css" />
     <script src="../script.js"></script>
-
-    <style>
-      .post-list {
-        list-style: none;
-        padding: 0;
-        max-width: 700px;
-        margin: 20px auto;
-      }
-
-      .post-item {
-        padding: 20px 0;
-        border-bottom: 1px solid #ccc;
-        transition: border-color 0.3s;
-      }
-
-      .dark-mode .post-item {
-        border-bottom-color: #555;
-      }
-
-      .post-item:last-child {
-        border-bottom: none;
-      }
-
-      .post-item h3 {
-        margin-bottom: 5px;
-        font-size: 1.5em;
-      }
-
-      .post-item a {
-        text-decoration: none;
-      }
-
-      .post-item a:hover h3 {
-        text-decoration: underline;
-      }
-
-      .post-meta {
-        font-size: 0.9em;
-        color: #777;
-        margin-bottom: 10px;
-        transition: color 0.3s;
-      }
-
-      .dark-mode .post-meta {
-        color: #b0b0b0;
-      }
-
-      .post-summary {
-        font-size: 1em;
-        line-height: 1.5;
-      }
-    </style>
   </head>
   <body>
-    <div id="page-wrapper">
-      <header>
-        <h1>Jayson Liang | 梁晉偉</h1>
-        <nav>
-          <a href="../index.html">Home</a>
-          <a href="posts.html" class="current">Posts</a>
-          <a href="../now.html">Now</a>
-          <button
-            id="theme-toggle"
-            class="theme-toggle"
-            aria-label="Toggle dark mode"
-          >
-            ☀️
-          </button>
-        </nav>
-      </header>
+    <h1 class="visually-hidden">Jayson Liang's Blog Posts</h1>
+    <div class="float-bubbles" aria-hidden="true">
+      <div class="f-bubble" style="width: 50px; height: 50px; left: 8%; animation-duration: 16s; animation-delay: 0s;"></div>
+      <div class="f-bubble" style="width: 30px; height: 30px; left: 22%; animation-duration: 20s; animation-delay: 3s;"></div>
+      <div class="f-bubble" style="width: 70px; height: 70px; left: 65%; animation-duration: 22s; animation-delay: 1s;"></div>
+      <div class="f-bubble" style="width: 40px; height: 40px; left: 82%; animation-duration: 18s; animation-delay: 5s;"></div>
+      <div class="f-bubble" style="width: 25px; height: 25px; left: 45%; animation-duration: 14s; animation-delay: 2s;"></div>
+      <div class="f-bubble" style="width: 55px; height: 55px; left: 35%; animation-duration: 19s; animation-delay: 7s;"></div>
+      <div class="f-bubble" style="width: 20px; height: 20px; left: 55%; animation-duration: 17s; animation-delay: 4s;"></div>
+      <div class="f-bubble" style="width: 45px; height: 45px; left: 15%; animation-duration: 21s; animation-delay: 6s;"></div>
+    </div>
 
-      <section class="content-section">
-        <div class="container">
-          <h2>All Posts</h2>
-          <p style="text-align: center; color: #555; margin-bottom: 40px;">
-            Thoughts on software engineering, career, and life in general.
-          </p>
-
-          <ul class="post-list">
-            <!-- Post Item 1: Junior Dev Market Article -->
-            <li class="post-item">
-              <a href="why_2024_sucks_for_junior_devs.html">
-                <h3>Why 2024 Sucks for Junior Dev Applicants</h3>
-              </a>
-              <p class="post-meta">July 1, 2024</p>
-              <p class="post-summary">
-                Struggling to find a junior developer job in the 2024 tech
-                market? It's probably not your fault. Here's why the market is
-                tough—from the rise of LLMs to post-pandemic overhiring—and what
-                you can do about it.
-              </p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <footer>
-        <div class="container">
-          <div class="social-icons">
-            <a
-              href="/cdn-cgi/l/email-protection#225a434c564350474c62454f434b4e0c414d4f"
-              >Email</a
-            >
-            <a href="tel:+886975201242">Phone</a>
+    <div class="msn-window">
+      <div class="msn-titlebar">
+        <div class="msn-title-left">
+          <div class="msn-tbar-avatar" aria-hidden="true">JL</div>
+          <div class="msn-title-info">
+            <div class="msn-title-name">Jayson Liang</div>
+            <div class="msn-title-status"><span class="status-dot online"></span> Available</div>
           </div>
-          <p>&copy; 2024 Jayson Liang</p>
         </div>
-      </footer>
+        <div class="msn-win-controls">
+          <button class="msn-wc-btn" aria-label="Minimize">_</button>
+          <button class="msn-wc-btn" aria-label="Maximize">□</button>
+          <button class="msn-wc-btn msn-wc-close" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="msn-body">
+        <aside class="msn-sidebar">
+          <div class="msn-dp-wrap">
+            <div class="msn-dp" aria-hidden="true">JL</div>
+            <div class="msn-dp-ring online"></div>
+          </div>
+          <div class="msn-dp-name">Jayson Liang</div>
+          <div class="msn-dp-msg">"Just another programmer"</div>
+
+          <nav class="msn-nav">
+            <a href="../index.html" class="msn-nav-btn">
+              <span class="msn-nav-icon">💬</span>
+              <span>Chat</span>
+            </a>
+            <a href="posts.html" class="msn-nav-btn active">
+              <span class="msn-nav-icon">📄</span>
+              <span>Posts</span>
+            </a>
+            <a href="../now/" class="msn-nav-btn">
+              <span class="msn-nav-icon">🕐</span>
+              <span>Now</span>
+            </a>
+          </nav>
+
+          <div class="msn-scene">
+            <div class="scene-label">Scene</div>
+            <div class="scene-thumbs">
+              <div class="scene-thumb active" data-bg="linear-gradient(180deg, #ffffff 0%, #f8fbff 100%)"></div>
+              <div class="scene-thumb" style="background: linear-gradient(135deg, #b3e5fc, #81d4fa);" data-bg="linear-gradient(180deg, #e1f5fe 0%, #b3e5fc 100%)"></div>
+              <div class="scene-thumb" style="background: linear-gradient(135deg, #ffcc80, #ff9800);" data-bg="linear-gradient(180deg, #fff3e0 0%, #ffcc80 100%)"></div>
+              <div class="scene-thumb" style="background: linear-gradient(135deg, #c8e6c9, #81c784);" data-bg="linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%)"></div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="msn-chat">
+          <div class="msn-chat-history" id="chat-history">
+            <div class="chat-time">Posts</div>
+
+            <div class="chat-msg received">
+              <div class="chat-avatar jayson" aria-hidden="true">JL</div>
+              <div class="chat-content">
+                <div class="chat-bubble">
+                  <p>Here are some things I've written. Thoughts on software engineering, career, and life in general.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-msg received">
+              <div class="chat-avatar jayson" aria-hidden="true">JL</div>
+              <div class="chat-content">
+                <div class="chat-bubble">
+                  <p><strong>Why 2024 Sucks for Junior Dev Applicants</strong></p>
+                  <p style="opacity:0.75;font-size:0.9em;margin-bottom:8px;">July 1, 2024</p>
+                  <p>Struggling to find a junior developer job in the 2024 tech market? It's probably not your fault. Here's why the market is tough — from the rise of LLMs to post-pandemic overhiring — and what you can do about it.</p>
+                  <div class="chat-actions">
+                    <a href="why_2024_sucks_for_junior_devs.html" class="chat-btn">Read article →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="msn-input-area disabled">
+            <div class="msn-toolbar">
+              <button type="button" class="tbar-btn" aria-label="Bold"><b>B</b></button>
+              <button type="button" class="tbar-btn" aria-label="Italic"><i>I</i></button>
+              <button type="button" class="tbar-btn" aria-label="Underline"><u>U</u></button>
+              <span class="tbar-sep"></span>
+              <button type="button" class="tbar-btn" aria-label="Emoticons">😊</button>
+              <button type="button" class="tbar-btn" aria-label="Nudge" id="nudge-btn">📳</button>
+            </div>
+            <div class="chat-form-row">
+              <textarea placeholder="You can send messages from the Home chat window..." disabled></textarea>
+              <div class="chat-form-actions">
+                <button class="chat-send" disabled>Send</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="taskbar">
+      <button class="taskbar-start" type="button">
+        <span class="start-orb">♡</span>
+        <span>Start</span>
+      </button>
+      <div class="taskbar-divider"></div>
+      <div class="taskbar-pins">
+        <a href="../index.html" class="task-pin" title="Windows Live Messenger">
+          <span class="task-icon">💬</span>
+          <span class="task-label">Messenger</span>
+        </a>
+        <a href="posts.html" class="task-pin active" title="Posts">
+          <span class="task-icon">📄</span>
+          <span class="task-label">Posts</span>
+        </a>
+        <a href="../now/" class="task-pin" title="Now">
+          <span class="task-icon">🕐</span>
+          <span class="task-label">Now</span>
+        </a>
+      </div>
+      <div class="taskbar-tray">
+        <span id="taskbar-clock" class="task-clock">--:--</span>
+      </div>
     </div>
   </body>
 </html>
