@@ -1,0 +1,64 @@
+---
+import { marked } from 'marked'
+import home from '../content/home.html?raw'
+import articleHtml from '../content/article.html?raw'
+import now from '../content/now.md?raw'
+const { initial = 'messenger', article = false } = Astro.props
+const articlePath = '/blog/why_2024_sucks_for_junior_devs.html'
+const apps = [
+  { id: 'messenger', icon: 'messenger-icon', letter: '●', name: 'Messenger', title: 'Messenger', url: '/' },
+  { id: 'word', icon: 'word-icon', letter: 'W', name: 'Writer', title: 'Writer', url: '/blog/posts.html' },
+  { id: 'mail', icon: 'mail-icon', letter: '✉', name: 'Now · Mail', title: 'Mail', url: '/now/' },
+]
+const sections = now.trim().split(/^## (Jayson|You|System)\s*$/gm)
+const mailParts = []
+for (let i = 1; i < sections.length; i += 2) {
+  if (sections[i] === 'System') continue
+  mailParts.push(sections[i] === 'You' ? `<h2>${sections[i + 1].trim()}</h2>` : await marked.parse(sections[i + 1]))
+}
+const updated = now.match(/Last updated: (.*)/)?.[1] ?? ''
+---
+<div class="desktop" data-initial={initial} data-article={String(article)}>
+  <nav class="desktop-shortcuts" aria-label="Desktop shortcuts">
+    {apps.map(app => <a href={app.url} data-open={app.id} class="desktop-shortcut"><span class:list={['app-icon', app.icon]} aria-hidden="true">{app.letter}</span><span>{app.name}</span></a>)}
+  </nav>
+  <div class="desktop-signature" aria-hidden="true">Jayson's desktop<span>A little corner of the internet.</span></div>
+  {apps.map(app => (
+    <section id={app.id} class:list={['app-window', `${app.id}-window`, { 'is-focused': initial === app.id }]} hidden={initial !== app.id} aria-label={app.title} tabindex="-1">
+      <header class="window-titlebar">
+        <span class:list={['app-icon', 'title-icon', app.icon]} aria-hidden="true">{app.letter}</span>
+        <span class="window-title">{app.title}</span>
+        <div class="window-controls">
+          <button type="button" data-action="minimize" aria-label={`Minimize ${app.title}`}>−</button>
+          <button type="button" data-action="maximize" aria-label={`Maximize ${app.title}`}>□</button>
+          <button type="button" data-action="close" class="window-close" aria-label={`Close ${app.title}`}>×</button>
+        </div>
+      </header>
+      <div class="app-surface">
+        {app.id === 'messenger' && <>
+          <div class="messenger-profile"><div class="profile-avatar">JL<span></span></div><div><strong>Jayson Liang</strong><span class="availability">Available ▾</span><p>Just another programmer</p></div><span class="live-mark">Jayson Desktop</span></div>
+          <nav class="messenger-links" aria-label="Jayson's pages"><a href="/blog/posts.html" data-open="word">My documents</a><a href="/now/" data-open="mail">What's new with Jayson?</a></nav>
+          <main class="msn-chat" set:html={home} />
+          <footer class="app-status"><span class="online-dot"></span> Connected · You're chatting with Jayson</footer>
+        </>}
+        {app.id === 'word' && <>
+          <nav class="word-tabs" aria-label="Document views"><a href="/blog/posts.html" data-doc="recent">File</a><span>Home</span><span>View</span></nav>
+          <div class="word-ribbon" aria-label="Document information"><div><span class="font-box">Calibri (Body)</span><span class="font-box">12</span><p><b>B</b> &nbsp; <i>I</i> &nbsp; <u>U</u> &nbsp; │ &nbsp; ≡ &nbsp; ☷</p><small>Font & paragraph</small></div><div class="ribbon-style"><strong>AaBbCc</strong><span>Normal</span></div><div class="ribbon-note">Jayson's writing<span>Read-only document</span></div></div>
+          <div class="word-workspace">
+            <div class="recent-documents" hidden={article}><h1>Recent documents</h1><p>Notes on software, work, and finding your way.</p><a class="document-entry" href={articlePath} data-doc="article"><span class="app-icon word-icon" aria-hidden="true">W</span><span><strong>Why 2024 Sucks for Junior Dev Applicants</strong><small>Jayson Liang · July 1, 2024</small><span>On the hiring market, closed doors, and moving forward.</span></span></a></div>
+            <div class="document-view" hidden={!article}><div class="document-ruler" aria-hidden="true">1 ┊ 2 ┊ 3 ┊ 4 ┊ 5 ┊ 6 ┊ 7 ┊ 8 ┊ 9 ┊ 10 ┊ 11 ┊ 12 ┊ 13 ┊ 14</div><article class="document-paper"><h1>Why 2024 Sucks for Junior Dev Applicants</h1><p class="document-byline">Jayson Liang · July 1, 2024</p><Fragment set:html={articleHtml} /></article></div>
+          </div>
+          <footer class="app-status"><span class="document-status">{article ? 'Why 2024 Sucks for Junior Dev Applicants' : 'Recent documents'}</span><span>Read only · 100%</span></footer>
+        </>}
+        {app.id === 'mail' && <>
+          <div class="mail-toolbar"><span class="mail-brand">Mail</span><span>Home</span><span>View</span></div>
+          <div class="mail-layout"><aside class="mail-folders"><strong>Jayson's mailbox</strong><span class="selected">Inbox <b>1</b></span><span>Sent items</span><span>Drafts</span><span>Archive</span><p>A letter from my little corner of the world.</p></aside><div class="mail-main"><div class="mail-message-list"><span class="mail-sender">Jayson Liang</span><strong>What I'm doing now</strong><small>{updated}</small></div><main class="mail-reading"><header><h1>What I'm doing now</h1><p><strong>From:</strong> Jayson Liang</p><p><strong>To:</strong> You, visiting my website</p><p><strong>Updated:</strong> {updated}</p></header><div class="mail-copy" set:html={mailParts.join('\n')} /><p class="mail-signoff">Until next time,<br /><strong>Jayson</strong></p></main></div></div>
+          <footer class="app-status">1 message <span>Working online</span></footer>
+        </>}
+      </div>
+    </section>
+  ))}
+  <nav class="start-menu" id="start-menu" aria-label="Start menu" hidden><div class="start-user"><span class="profile-avatar">JL</span><strong>Jayson Liang</strong></div>{apps.map(app => <a href={app.url} data-open={app.id}><span class:list={['app-icon', app.icon]} aria-hidden="true">{app.letter}</span>{app.title}</a>)}<div class="start-footer">Welcome to my corner of the internet.</div></nav>
+  <nav class="desktop-taskbar" aria-label="Taskbar"><button class="start-button" aria-label="Open Start menu" aria-controls="start-menu" aria-expanded="false"><span>❖</span></button><div class="taskbar-apps">{apps.map(app => <a href={app.url} data-open={app.id} data-task={app.id} class:list={['taskbar-app', { running: initial === app.id, active: initial === app.id }]}><span class:list={['app-icon', app.icon]} aria-hidden="true">{app.letter}</span><span class="taskbar-name">{app.name}</span></a>)}</div><div class="system-tray"><select class="tray-language" name="locale" aria-label="Website language" title="English. More languages coming with translations."><option value="en" lang="en">EN</option></select><time id="desktop-clock"></time></div><button class="show-desktop" aria-label="Show desktop" title="Show desktop"></button></nav>
+  <div class="desktop-announcement visually-hidden" role="status" aria-live="polite"></div>
+</div>

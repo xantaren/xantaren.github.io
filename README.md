@@ -1,4 +1,4 @@
-# Jayson Liang — Personal Site
+# Jayson Liang - Personal Site
 
 The site is built with [Astro](https://astro.build/) and deployed as static HTML.
 
@@ -20,14 +20,16 @@ npm run preview
 
 ## Pages
 
-- `/` — Home
-- `/now/` — Current updates
-- `/blog/posts.html` — Blog listing
-- `/blog/why_2024_sucks_for_junior_devs.html` — Article
+- `/` - Home
+- `/now/` - Current updates
+- `/blog/posts.html` - Blog listing
+- `/blog/why_2024_sucks_for_junior_devs.html` - Article
 
-Page templates live in `src/pages/`. Files in `public/` are copied to the build output unchanged.
+Page templates live in `src/pages/` and preserve their metadata and direct URLs. `src/components/Desktop.astro` supplies the shared Aero desktop and all three apps. Desktop windows can overlap, move, resize, minimize, maximize, and close; mobile shows one focused app with a taskbar switcher. Files in `public/` are copied to the build output unchanged.
 
-The Now page conversation is in [`src/content/now.md`](src/content/now.md). Add a `## Jayson`, `## You`, or `## System` heading for each message. Message text supports standard Markdown, including links, lists, bold, and italics.
+Desktop behavior lives in `public/desktop.js` and styling in `public/desktop.css`. The original `public/style.css` supplies Messenger chat styles. The Home conversation and contact form are in `src/content/home.html`; the Writer article body is in `src/content/article.html`.
+
+The Now update is in [`src/content/now.md`](src/content/now.md). Use `## Jayson` for body sections, `## You` for question headings, and `## System` for the last-updated line. The desktop renders these sections as an email in Mail. Message text supports standard Markdown, including links, lists, bold, and italics.
 
 ## Deployment
 

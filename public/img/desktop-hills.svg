@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="distant" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#92bf56"/>
+      <stop offset="1" stop-color="#3c792e"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#b7d879"/>
+      <stop offset=".65" stop-color="#78a64b"/>
+      <stop offset="1" stop-color="#527e35"/>
+    </linearGradient>
+  </defs>
+  <!-- Both silhouettes extend to the bottom corners; no rotated ellipse edges. -->
+  <path fill="url(#distant)" d="M0 360 C350 330 650 115 1040 100 C1260 90 1460 120 1600 145 L1600 500 L0 500Z"/>
+  <path fill="url(#near)" d="M0 275 C280 145 440 125 700 195 C1030 285 1290 340 1600 265 L1600 500 L0 500Z"/>
+</svg>

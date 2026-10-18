@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#d5f795"/>
+      <stop offset=".45" stop-color="#83c33f"/>
+      <stop offset="1" stop-color="#429137"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#c4f6ff"/>
+      <stop offset=".4" stop-color="#65c9ed"/>
+      <stop offset="1" stop-color="#2585bd"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#e3faff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#d5f8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- An original pair of rounded companions, designed for small desktop icons. -->
+  <g stroke="#397c37" stroke-width="1.5" stroke-linejoin="round">
+    <path fill="url(#green)" d="M17 29C8 29 3 37 3 46Q3 51 17 51Q31 51 31 46C31 37 26 29 17 29Z"/>
+    <circle fill="url(#green)" cx="17" cy="19" r="11"/>
+  </g>
+  <ellipse fill="url(#shine)" cx="15" cy="14" rx="7" ry="4"/>
+  <path fill="none" stroke="#edffca" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" d="M7 43Q7 36 12 33"/>
+  <g stroke="#28668e" stroke-width="1.7" stroke-linejoin="round">
+    <path fill="url(#blue)" d="M40 30C27 30 20 39 19 51Q18 59 40 60Q62 59 61 51C60 39 53 30 40 30Z"/>
+    <circle fill="url(#blue)" cx="40" cy="17" r="14"/>
+  </g>
+  <ellipse fill="url(#shine)" cx="38" cy="10" rx="10" ry="5"/>
+  <ellipse fill="url(#glow)" cx="40" cy="49" rx="19" ry="13"/>
+  <path fill="none" stroke="#e6fbff" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round" d="M24 50Q24 39 31 35"/>
+  <path fill="none" stroke="#c5eeff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" d="M47 35Q55 40 56 49"/>
+  <ellipse fill="url(#shine)" cx="40" cy="36" rx="9" ry="4" opacity=".5"/>
+</svg>

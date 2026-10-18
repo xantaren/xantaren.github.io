@@ -180,7 +180,7 @@ nav a.current {
   color: var(--aero-deep);
 }
 
-/* Theme toggle removed — Frutiger Aero is inherently luminous */
+/* Theme toggle removed - Frutiger Aero is inherently luminous */
 .theme-toggle {
   display: none !important;
 }
@@ -287,7 +287,7 @@ section:not(#banner) .container {
   box-shadow: 0 2px 6px rgba(27, 94, 134, 0.3) inset;
 }
 
-/* Section One — Traits */
+/* Section One - Traits */
 #one ul {
   list-style: none;
   padding: 0;
