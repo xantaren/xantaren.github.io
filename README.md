@@ -1,11 +1,34 @@
-# xantaren.github.io
-This website is also accessible via https://jaysonliang.com.
+# Jayson Liang — Personal Site
 
-### Tools
-This website was built using [Hugo](https://gohugo.io/), a popular open-source static site generator. Hugo is fast, flexible, and easy to use, making it a great choice for creating websites of all sizes.
+The site is built with [Astro](https://astro.build/) and deployed as static HTML.
 
-### Design
-To give this website its unique look and feel, I've used the [Spectral](https://html5up.net/spectral) theme from [HTML5 UP](https://html5up.net/). Spectral is a modern, responsive theme that is perfect for showcasing content in a clean and organized way.
+## Development
 
-### Static Images
-All of the static pictures on this website were generated using Image Creator from Microsoft Bing.
+Use Node.js 22.22 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Build the static site into `dist/` and preview it locally with:
+
+```sh
+npm run build
+npm run preview
+```
+
+## Pages
+
+- `/` — Home
+- `/now/` — Current updates
+- `/blog/posts.html` — Blog listing
+- `/blog/why_2024_sucks_for_junior_devs.html` — Article
+
+Page templates live in `src/pages/`. Files in `public/` are copied to the build output unchanged.
+
+The Now page conversation is in [`src/content/now.md`](src/content/now.md). Add a `## Jayson`, `## You`, or `## System` heading for each message. Message text supports standard Markdown, including links, lists, bold, and italics.
+
+## Deployment
+
+The GitHub Actions workflow builds and deploys the site when changes are pushed to `main`. In the repository's Pages settings, set the publishing source to **GitHub Actions**. The existing `public/CNAME` keeps the custom domain in the build output.

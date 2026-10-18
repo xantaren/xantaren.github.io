@@ -1,0 +1,17 @@
+{
+  "name": "xantaren-github-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "devDependencies": {
+    "astro": "^7.4.0",
+    "marked": "^18.1.1"
+  }
+}

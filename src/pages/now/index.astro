@@ -1,3 +1,20 @@
+---
+import { marked } from 'marked'
+import nowMarkdown from '../../content/now.md?raw'
+
+const sections = nowMarkdown.trim().split(/^## (Jayson|You|System)\s*$/gm)
+const messages = []
+
+for (let index = 1; index < sections.length; index += 2) {
+  const role = sections[index]
+  const content = sections[index + 1].trim()
+  const html = role === 'System'
+    ? await marked.parseInline(content)
+    : await marked.parse(content)
+
+  messages.push({ role, html })
+}
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -9,7 +26,7 @@
     <meta name="keywords" content="Jayson Liang, Now Page, /now, What I'm doing now, Derek Sivers, Current status" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://jaysonliang.com/now/" />
-    <link rel="icon" href="../img/favicon.ico" />
+    <link rel="icon" href="/img/favicon.ico" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="What Jayson Liang is Doing Now" />
@@ -37,8 +54,8 @@
     }
     </script>
 
-    <link rel="stylesheet" href="../style.css" />
-    <script src="../script.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" is:inline></script>
   </head>
   <body>
     <h1 class="visually-hidden">What Jayson Liang is Doing Now</h1>
@@ -107,80 +124,19 @@
         <main class="msn-chat">
           <div class="msn-chat-history" id="chat-history">
             <div class="chat-time">Now</div>
-
-            <div class="chat-msg received">
-              <div class="chat-avatar jayson" aria-hidden="true">JL</div>
-              <div class="chat-content">
-                <div class="chat-bubble">
-                  <p>Here's what I'm doing now. Think of this as Facebook on tranquilizers — updates that come once or twice a year.</p>
-                </div>
+            {messages.map(({ role, html }) => role === 'System' ? (
+              <div class="chat-msg system">
+                <span set:html={html}></span>
               </div>
-            </div>
-
-            <div class="chat-msg sent">
-              <div class="chat-content">
-                <div class="chat-bubble">
-                  <p>How's Baldur's Gate 3?</p>
+            ) : (
+              <div class:list={["chat-msg", role === 'You' ? 'sent' : 'received']}>
+                {role === 'Jayson' && <div class="chat-avatar jayson" aria-hidden="true">JL</div>}
+                <div class="chat-content">
+                  <div class="chat-bubble" set:html={html}></div>
                 </div>
+                {role === 'You' && <div class="chat-avatar visitor" aria-hidden="true">?</div>}
               </div>
-              <div class="chat-avatar visitor" aria-hidden="true">?</div>
-            </div>
-
-            <div class="chat-msg received">
-              <div class="chat-avatar jayson" aria-hidden="true">JL</div>
-              <div class="chat-content">
-                <div class="chat-bubble">
-                  <p>🎮 <strong>Steam Summer Sales</strong></p>
-                  <p>I picked up BG3 during the summer sale for 20% off. I was worried a turn-based story-driven game would be too slow, but the pacing is great. I actually take forever each combat turn because there's so much to try — total analysis paralysis!</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="chat-msg sent">
-              <div class="chat-content">
-                <div class="chat-bubble">
-                  <p>What are you focusing on at work?</p>
-                </div>
-              </div>
-              <div class="chat-avatar visitor" aria-hidden="true">?</div>
-            </div>
-
-            <div class="chat-msg received">
-              <div class="chat-avatar jayson" aria-hidden="true">JL</div>
-              <div class="chat-content">
-                <div class="chat-bubble">
-                  <p>💼 <strong>Work Goals</strong></p>
-                  <ul>
-                    <li><strong>Learn Domain-Driven Design (DDD).</strong> I blame my lack of understanding in SAP Commerce structure on not having the bigger picture. Tired of running into the same dead-ends without a map.</li>
-                    <li><strong>Take more initiatives in technical communication.</strong> Imposter syndrome sucks. Gotta get over the fear of doing a shit job explaining things.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="chat-msg received">
-              <div class="chat-avatar jayson" aria-hidden="true">JL</div>
-              <div class="chat-content">
-                <div class="chat-bubble">
-                  <p>🎮 <strong>Currently Playing:</strong> Baldur's Gate 3</p>
-                  <p>📚 <strong>Currently Reading:</strong> <em>Bad Blood: Secrets and Lies in a Silicon Valley Startup</em> by John Carreyrou</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="chat-msg system">
-              <span>Last updated: July 11, 2024</span>
-            </div>
-
-            <div class="chat-msg received">
-              <div class="chat-avatar jayson" aria-hidden="true">JL</div>
-              <div class="chat-content">
-                <div class="chat-bubble">
-                  <p>Inspired by <a href="https://sivers.org/nowff">Derek Sivers</a>. Check out others' <strong>/now</strong> at <a href="https://nownownow.com">nownownow.com</a>.</p>
-
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div class="msn-input-area disabled">
