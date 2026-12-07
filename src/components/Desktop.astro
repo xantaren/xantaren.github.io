@@ -19,10 +19,25 @@ for (let i = 1; i < sections.length; i += 2) {
 const updated = now.match(/Last updated: (.*)/)?.[1] ?? ''
 ---
 <div class="desktop" data-initial={initial} data-article={String(article)}>
+  <div class="desktop-wallpaper" aria-hidden="true">
+    <div class="wallpaper-sky-day"></div>
+    <div class="wallpaper-sky-night"></div>
+    <div class="wallpaper-stars"></div>
+    <div class="wallpaper-sun"></div>
+    <div class="wallpaper-moon"></div>
+    <div class="wallpaper-hills"></div>
+  </div>
   <nav class="desktop-shortcuts" aria-label="Desktop shortcuts">
     {apps.map(app => <a href={app.url} data-open={app.id} class="desktop-shortcut"><span class:list={['app-icon', app.icon]} aria-hidden="true">{app.letter}</span><span>{app.name}</span></a>)}
+    <a href="https://www.linkedin.com/in/jayson-liang-194b17169/" target="_blank" rel="noopener noreferrer me" class="desktop-shortcut" title="LinkedIn (opens in a new tab)">
+      <span class="app-icon linkedin-icon" aria-hidden="true">in</span>
+      <span>LinkedIn</span>
+    </a>
+    <button type="button" id="theme-toggle" class="desktop-shortcut theme-shortcut" aria-pressed="false" title="Toggle night mode">
+      <span class="app-icon theme-icon" aria-hidden="true"></span>
+      <span class="theme-label">Night mode</span>
+    </button>
   </nav>
-  <div class="desktop-signature" aria-hidden="true">Jayson's desktop<span>A little corner of the internet.</span></div>
   {apps.map(app => (
     <section id={app.id} class:list={['app-window', `${app.id}-window`, { 'is-focused': initial === app.id }]} hidden={initial !== app.id} aria-label={app.title} tabindex="-1">
       <header class="window-titlebar">
@@ -36,14 +51,14 @@ const updated = now.match(/Last updated: (.*)/)?.[1] ?? ''
       </header>
       <div class="app-surface">
         {app.id === 'messenger' && <>
-          <div class="messenger-profile"><div class="profile-avatar">JL<span></span></div><div><strong>Jayson Liang</strong><span class="availability">Available ▾</span><p>Just another programmer</p></div><span class="live-mark">Jayson Desktop</span></div>
-          <nav class="messenger-links" aria-label="Jayson's pages"><a href="/blog/posts.html" data-open="word">My documents</a><a href="/now/" data-open="mail">What's new with Jayson?</a></nav>
+          <div class="messenger-profile"><div class="profile-avatar">JL<span></span></div><div><strong>Jayson Liang</strong><span class="availability">Available ▾</span><p>Just another programmer</p></div></div>
+          <nav class="messenger-links" aria-label="Quick links"><a href="/blog/posts.html" data-open="word">Documents</a><a href="/now/" data-open="mail">What's new</a></nav>
           <main class="msn-chat" set:html={home} />
-          <footer class="app-status"><span class="online-dot"></span> Connected · You're chatting with Jayson</footer>
+          <footer class="app-status"><span class="online-dot"></span> Connected</footer>
         </>}
         {app.id === 'word' && <>
           <nav class="word-tabs" aria-label="Document views"><a href="/blog/posts.html" data-doc="recent">File</a><span>Home</span><span>View</span></nav>
-          <div class="word-ribbon" aria-label="Document information"><div><span class="font-box">Calibri (Body)</span><span class="font-box">12</span><p><b>B</b> &nbsp; <i>I</i> &nbsp; <u>U</u> &nbsp; │ &nbsp; ≡ &nbsp; ☷</p><small>Font & paragraph</small></div><div class="ribbon-style"><strong>AaBbCc</strong><span>Normal</span></div><div class="ribbon-note">Jayson's writing<span>Read-only document</span></div></div>
+          <div class="word-ribbon" aria-label="Document information"><div><span class="font-box">Calibri (Body)</span><span class="font-box">12</span><p><b>B</b> &nbsp; <i>I</i> &nbsp; <u>U</u> &nbsp; │ &nbsp; ≡ &nbsp; ☷</p><small>Font & paragraph</small></div><div class="ribbon-style"><strong>AaBbCc</strong><span>Normal</span></div><div class="ribbon-note">Read-only<span>Document view</span></div></div>
           <div class="word-workspace">
             <div class="recent-documents" hidden={article}><h1>Recent documents</h1><p>Notes on software, work, and finding your way.</p><a class="document-entry" href={articlePath} data-doc="article"><span class="app-icon word-icon" aria-hidden="true">W</span><span><strong>Why 2024 Sucks for Junior Dev Applicants</strong><small>Jayson Liang · July 1, 2024</small><span>On the hiring market, closed doors, and moving forward.</span></span></a></div>
             <div class="document-view" hidden={!article}><div class="document-ruler" aria-hidden="true">1 ┊ 2 ┊ 3 ┊ 4 ┊ 5 ┊ 6 ┊ 7 ┊ 8 ┊ 9 ┊ 10 ┊ 11 ┊ 12 ┊ 13 ┊ 14</div><article class="document-paper"><h1>Why 2024 Sucks for Junior Dev Applicants</h1><p class="document-byline">Jayson Liang · July 1, 2024</p><Fragment set:html={articleHtml} /></article></div>
@@ -52,7 +67,7 @@ const updated = now.match(/Last updated: (.*)/)?.[1] ?? ''
         </>}
         {app.id === 'mail' && <>
           <div class="mail-toolbar"><span class="mail-brand">Mail</span><span>Home</span><span>View</span></div>
-          <div class="mail-layout"><aside class="mail-folders"><strong>Jayson's mailbox</strong><span class="selected">Inbox <b>1</b></span><span>Sent items</span><span>Drafts</span><span>Archive</span><p>A letter from my little corner of the world.</p></aside><div class="mail-main"><div class="mail-message-list"><span class="mail-sender">Jayson Liang</span><strong>What I'm doing now</strong><small>{updated}</small></div><main class="mail-reading"><header><h1>What I'm doing now</h1><p><strong>From:</strong> Jayson Liang</p><p><strong>To:</strong> You, visiting my website</p><p><strong>Updated:</strong> {updated}</p></header><div class="mail-copy" set:html={mailParts.join('\n')} /><p class="mail-signoff">Until next time,<br /><strong>Jayson</strong></p></main></div></div>
+          <div class="mail-layout"><aside class="mail-folders"><strong>Folders</strong><span class="selected">Inbox <b>1</b></span><span>Sent items</span><span>Drafts</span><span>Archive</span><p>A letter from my little corner of the world.</p></aside><div class="mail-main"><div class="mail-message-list"><span class="mail-sender">Jayson Liang</span><strong>What I'm doing now</strong><small>{updated}</small></div><main class="mail-reading"><header><h1>What I'm doing now</h1><p><strong>From:</strong> Jayson Liang</p><p><strong>To:</strong> You, visiting my website</p><p><strong>Updated:</strong> {updated}</p></header><div class="mail-copy" set:html={mailParts.join('\n')} /><p class="mail-signoff">Until next time,<br /><strong>Jayson</strong></p></main></div></div>
           <footer class="app-status">1 message <span>Working online</span></footer>
         </>}
       </div>

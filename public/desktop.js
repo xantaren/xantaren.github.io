@@ -11,6 +11,39 @@
   let current = desktop.dataset.initial;
   let isArticle = desktop.dataset.article === 'true';
   const announce = text => { document.querySelector('.desktop-announcement').textContent = text; };
+  const root = document.documentElement;
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeLabel = themeToggle.querySelector('.theme-label');
+  function syncThemeToggle() {
+    const dark = root.dataset.theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeLabel.textContent = dark ? 'Day mode' : 'Night mode';
+    themeToggle.title = dark ? 'Switch to day mode' : 'Switch to night mode';
+  }
+  syncThemeToggle();
+  // Let the initial wallpaper paint before enabling transitions.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => root.classList.add('theme-ready'));
+  });
+  themeToggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    syncThemeToggle();
+    announce(next === 'dark' ? 'Night mode enabled' : 'Day mode enabled');
+  });
+  systemTheme.addEventListener('change', event => {
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {}
+    if (saved === 'dark' || saved === 'light') return;
+    root.dataset.theme = event.matches ? 'dark' : 'light';
+    syncThemeToggle();
+  });
   function closeMenu() { menu.hidden = true; start.setAttribute('aria-expanded', 'false'); }
   function syncTasks() {
     document.querySelectorAll('[data-task]').forEach(task => {

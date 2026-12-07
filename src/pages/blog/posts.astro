@@ -40,6 +40,18 @@ import Desktop from "../../components/Desktop.astro"
     }
     </script>
 
+    <script is:inline>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch {}
+        const theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/desktop.css" />
 
