@@ -12,7 +12,6 @@
   let isArticle = desktop.dataset.article === 'true';
   const announce = text => { document.querySelector('.desktop-announcement').textContent = text; };
   const root = document.documentElement;
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const themeToggle = document.getElementById('theme-toggle');
   const themeLabel = themeToggle.querySelector('.theme-label');
   function syncThemeToggle() {
@@ -34,15 +33,6 @@
     } catch {}
     syncThemeToggle();
     announce(next === 'dark' ? 'Night mode enabled' : 'Day mode enabled');
-  });
-  systemTheme.addEventListener('change', event => {
-    let saved;
-    try {
-      saved = localStorage.getItem('theme');
-    } catch {}
-    if (saved === 'dark' || saved === 'light') return;
-    root.dataset.theme = event.matches ? 'dark' : 'light';
-    syncThemeToggle();
   });
   function closeMenu() { menu.hidden = true; start.setAttribute('aria-expanded', 'false'); }
   function syncTasks() {
