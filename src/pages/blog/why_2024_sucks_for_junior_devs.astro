@@ -76,7 +76,7 @@ import Desktop from "../../components/Desktop.astro"
       }
     </script>
 
-    <script is:inline>
+    <script is:inline data-cfasync="false">
       (() => {
         let saved;
         try {
@@ -88,12 +88,9 @@ import Desktop from "../../components/Desktop.astro"
         document.documentElement.dataset.theme = theme;
       })();
     </script>
-    <link rel="stylesheet" href="/style.css" />
-    <link rel="stylesheet" href="/desktop.css" />
 
   </head>
   <body>
     <Desktop initial="word" article={true} />
-    <script src="/desktop.js" is:inline defer></script>
   </body>
 </html>

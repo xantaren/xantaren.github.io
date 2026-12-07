@@ -3,6 +3,8 @@ import { marked } from 'marked'
 import home from '../content/home.html?raw'
 import articleHtml from '../content/article.html?raw'
 import now from '../content/now.md?raw'
+import '../styles/style.css'
+import '../styles/desktop.css'
 const { initial = 'messenger', article = false } = Astro.props
 const articlePath = '/blog/why_2024_sucks_for_junior_devs.html'
 const apps = [
@@ -77,3 +79,7 @@ const updated = now.match(/Last updated: (.*)/)?.[1] ?? ''
   <nav class="desktop-taskbar" aria-label="Taskbar"><button class="start-button" aria-label="Open Start menu" aria-controls="start-menu" aria-expanded="false"><span>❖</span></button><div class="taskbar-apps">{apps.map(app => <a href={app.url} data-open={app.id} data-task={app.id} class:list={['taskbar-app', { running: initial === app.id, active: initial === app.id }]}><span class:list={['app-icon', app.icon]} aria-hidden="true">{app.letter}</span><span class="taskbar-name">{app.name}</span></a>)}</div><div class="system-tray"><select class="tray-language" name="locale" aria-label="Website language" title="English. More languages coming with translations."><option value="en" lang="en">EN</option></select><time id="desktop-clock"></time></div><button class="show-desktop" aria-label="Show desktop" title="Show desktop"></button></nav>
   <div class="desktop-announcement visually-hidden" role="status" aria-live="polite"></div>
 </div>
+
+<script>
+  import '../scripts/desktop.js'
+</script>
