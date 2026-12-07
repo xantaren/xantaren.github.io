@@ -1,60 +1,26 @@
 ---
-import Desktop from "../../components/Desktop.astro"
+import DesktopLayout from '../../layouts/DesktopLayout.astro'
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Blog Posts",
+  "url": "https://jaysonliang.com/blog/posts.html",
+  "author": {
+    "@type": "Person",
+    "name": "Jayson Liang",
+    "url": "https://jaysonliang.com/"
+  }
+}
 ---
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Jayson Liang's Blog Posts | Articles on Software Engineering</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A catalogue of blog posts and articles by Jayson Liang on software engineering, career, and life in general." />
-    <meta name="author" content="Jayson Liang, 梁晉偉" />
-    <meta name="keywords" content="Jayson Liang, Blog, Software Engineering, Career, Junior Developers, Tech Industry" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://jaysonliang.com/blog/posts.html" />
-    <link rel="icon" href="/img/favicon.ico" />
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Jayson Liang's Blog Posts" />
-    <meta property="og:description" content="A catalogue of blog posts and articles by Jayson Liang on software engineering, career, and life." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jaysonliang.com/blog/posts.html" />
-
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Jayson Liang's Blog Posts" />
-    <meta name="twitter:description" content="Blog posts and articles by Jayson Liang on software engineering, career, and life." />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Blog Posts",
-      "url": "https://jaysonliang.com/blog/posts.html",
-      "author": {
-        "@type": "Person",
-        "name": "Jayson Liang",
-        "url": "https://jaysonliang.com/"
-      }
-    }
-    </script>
-
-    <script is:inline data-cfasync="false">
-      (() => {
-        let saved;
-        try {
-          saved = localStorage.getItem('theme');
-        } catch {}
-        const theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
-
-  </head>
-  <body>
-    <Desktop initial="word" article={false} />
-  </body>
-</html>
+<DesktopLayout
+  title="Jayson Liang's Blog Posts | Articles on Software Engineering"
+  description="A catalogue of blog posts and articles by Jayson Liang on software engineering, career, and life in general."
+  keywords="Jayson Liang, Blog, Software Engineering, Career, Junior Developers, Tech Industry"
+  canonical="https://jaysonliang.com/blog/posts.html"
+  ogTitle="Jayson Liang's Blog Posts"
+  ogDescription="A catalogue of blog posts and articles by Jayson Liang on software engineering, career, and life."
+  twitterDescription="Blog posts and articles by Jayson Liang on software engineering, career, and life."
+  jsonLd={jsonLd}
+  initial="word"
+/>

@@ -1,60 +1,25 @@
 ---
-import Desktop from "../../components/Desktop.astro"
+import DesktopLayout from '../../layouts/DesktopLayout.astro'
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "What I'm doing now",
+  "url": "https://jaysonliang.com/now/",
+  "author": {
+    "@type": "Person",
+    "name": "Jayson Liang",
+    "url": "https://jaysonliang.com/"
+  }
+}
 ---
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>What Jayson Liang is Doing Now | /now Page</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="What Jayson Liang is currently focusing on in work and life. Gaming, reading, learning DDD, and career goals." />
-    <meta name="author" content="Jayson Liang, 梁晉偉" />
-    <meta name="keywords" content="Jayson Liang, Now Page, /now, What I'm doing now, Derek Sivers, Current status" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://jaysonliang.com/now/" />
-    <link rel="icon" href="/img/favicon.ico" />
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="What Jayson Liang is Doing Now" />
-    <meta property="og:description" content="What Jayson Liang is currently focusing on in work and life." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jaysonliang.com/now/" />
-
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="What Jayson Liang is Doing Now" />
-    <meta name="twitter:description" content="What Jayson Liang is currently focusing on in work and life." />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "What I'm doing now",
-      "url": "https://jaysonliang.com/now/",
-      "author": {
-        "@type": "Person",
-        "name": "Jayson Liang",
-        "url": "https://jaysonliang.com/"
-      }
-    }
-    </script>
-
-    <script is:inline data-cfasync="false">
-      (() => {
-        let saved;
-        try {
-          saved = localStorage.getItem('theme');
-        } catch {}
-        const theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
-
-  </head>
-  <body>
-    <Desktop initial="mail" article={false} />
-  </body>
-</html>
+<DesktopLayout
+  title="What Jayson Liang is Doing Now | /now Page"
+  description="What Jayson Liang is currently focusing on in work and life. Gaming, reading, learning DDD, and career goals."
+  keywords="Jayson Liang, Now Page, /now, What I'm doing now, Derek Sivers, Current status"
+  canonical="https://jaysonliang.com/now/"
+  ogTitle="What Jayson Liang is Doing Now"
+  ogDescription="What Jayson Liang is currently focusing on in work and life."
+  jsonLd={jsonLd}
+  initial="mail"
+/>

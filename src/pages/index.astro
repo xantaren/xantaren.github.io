@@ -1,82 +1,47 @@
 ---
-import Desktop from "../components/Desktop.astro"
----
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Jayson Liang | Backend Engineer & Programmer | 梁晉偉</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Jayson Liang is a backend engineer with experience in cross-platform development and SAP Commerce Cloud e-commerce solutions. Based in Taichung, Taiwan." />
-    <meta name="author" content="Jayson Liang, 梁晉偉" />
-    <meta name="keywords" content="Jayson Liang, 梁晉偉, Backend Engineer, Software Engineer, SAP Commerce Cloud, Taichung, Taiwan, Web Developer, E-commerce, Programmer" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://jaysonliang.com/" />
-    <link rel="icon" href="/img/favicon.ico" />
+import DesktopLayout from '../layouts/DesktopLayout.astro'
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Jayson Liang | Backend Engineer & Programmer" />
-    <meta property="og:description" content="Jayson Liang is a backend engineer with experience in cross-platform development and SAP Commerce Cloud e-commerce solutions." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jaysonliang.com/" />
-
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Jayson Liang | Backend Engineer & Programmer" />
-    <meta name="twitter:description" content="Backend engineer with experience in cross-platform development and SAP Commerce Cloud." />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "name": "Jayson Liang",
-          "alternateName": "梁晉偉",
-          "url": "https://jaysonliang.com/",
-          "jobTitle": "Backend Engineer",
-          "worksFor": {
-            "@type": "Organization",
-            "name": "SEIDOR"
-          },
-          "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "National Pingtung University"
-          },
-          "knowsAbout": ["Software Engineering", "SAP Commerce Cloud", "E-commerce", "Web Development", "Java", "JavaScript"],
-          "sameAs": [
-            "https://www.linkedin.com/in/jayson-liang-194b17169/"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "name": "Jayson Liang",
-          "url": "https://jaysonliang.com/",
-          "author": {
-            "@type": "Person",
-            "name": "Jayson Liang"
-          }
-        }
+      "@type": "Person",
+      "name": "Jayson Liang",
+      "alternateName": "梁晉偉",
+      "url": "https://jaysonliang.com/",
+      "jobTitle": "Backend Engineer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "SEIDOR"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "National Pingtung University"
+      },
+      "knowsAbout": ["Software Engineering", "SAP Commerce Cloud", "E-commerce", "Web Development", "Java", "JavaScript"],
+      "sameAs": [
+        "https://www.linkedin.com/in/jayson-liang-194b17169/"
       ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Jayson Liang",
+      "url": "https://jaysonliang.com/",
+      "author": {
+        "@type": "Person",
+        "name": "Jayson Liang"
+      }
     }
-    </script>
-
-    <script is:inline data-cfasync="false">
-      (() => {
-        let saved;
-        try {
-          saved = localStorage.getItem('theme');
-        } catch {}
-        const theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
-
-  </head>
-  <body>
-    <Desktop initial="messenger" article={false} />
-  </body>
-</html>
+  ]
+}
+---
+<DesktopLayout
+  title="Jayson Liang | Backend Engineer & Programmer | 梁晉偉"
+  description="Jayson Liang is a backend engineer with experience in cross-platform development and SAP Commerce Cloud e-commerce solutions. Based in Taichung, Taiwan."
+  keywords="Jayson Liang, 梁晉偉, Backend Engineer, Software Engineer, SAP Commerce Cloud, Taichung, Taiwan, Web Developer, E-commerce, Programmer"
+  canonical="https://jaysonliang.com/"
+  ogTitle="Jayson Liang | Backend Engineer & Programmer"
+  ogDescription="Jayson Liang is a backend engineer with experience in cross-platform development and SAP Commerce Cloud e-commerce solutions."
+  twitterDescription="Backend engineer with experience in cross-platform development and SAP Commerce Cloud."
+  jsonLd={jsonLd}
+/>

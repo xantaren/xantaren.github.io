@@ -1,96 +1,43 @@
 ---
-import Desktop from "../../components/Desktop.astro"
----
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Why 2024 Sucks for Junior Dev Applicants | Jayson Liang</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Struggling to find a junior developer job in 2024? It's probably not your fault. Here's why the market is tough and what you can do about it."
-    />
-    <meta name="author" content="Jayson Liang, 梁晉偉" />
-    <meta
-      name="keywords"
-      content="Jayson Liang, Junior Developer, 2024 Tech Market, Job Hunt, LLMs, Hiring Freeze, Programming Careers"
-    />
-    <meta name="robots" content="index, follow" />
-    <link
-      rel="canonical"
-      href="https://jaysonliang.com/blog/why_2024_sucks_for_junior_devs.html"
-    />
-    <link rel="icon" href="/img/favicon.ico" />
+import DesktopLayout from '../../layouts/DesktopLayout.astro'
 
-    <!-- Open Graph -->
-    <meta
-      property="og:title"
-      content="Why 2024 Sucks for Junior Dev Applicants"
-    />
-    <meta
-      property="og:description"
-      content="Struggling to find a junior developer job in 2024? It's probably not your fault. Here's why the market is tough and what you can do."
-    />
-    <meta property="og:type" content="article" />
-    <meta
-      property="og:url"
-      content="https://jaysonliang.com/blog/why_2024_sucks_for_junior_devs.html"
-    />
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why 2024 Sucks for Junior Dev Applicants",
+  "author": {
+    "@type": "Person",
+    "name": "Jayson Liang",
+    "url": "https://jaysonliang.com/"
+  },
+  "datePublished": "2024-07-01",
+  "dateModified": "2024-07-01",
+  "publisher": {
+    "@type": "Person",
+    "name": "Jayson Liang",
+    "url": "https://jaysonliang.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://jaysonliang.com/blog/why_2024_sucks_for_junior_devs.html"
+  }
+}
+---
+<DesktopLayout
+  title="Why 2024 Sucks for Junior Dev Applicants | Jayson Liang"
+  description="Struggling to find a junior developer job in 2024? It's probably not your fault. Here's why the market is tough and what you can do about it."
+  keywords="Jayson Liang, Junior Developer, 2024 Tech Market, Job Hunt, LLMs, Hiring Freeze, Programming Careers"
+  canonical="https://jaysonliang.com/blog/why_2024_sucks_for_junior_devs.html"
+  ogTitle="Why 2024 Sucks for Junior Dev Applicants"
+  ogDescription="Struggling to find a junior developer job in 2024? It's probably not your fault. Here's why the market is tough and what you can do."
+  twitterDescription="Struggling to find a junior developer job in 2024? Here's why the market is tough and what you can do."
+  ogType="article"
+  jsonLd={jsonLd}
+  initial="word"
+  article
+>
+  <Fragment slot="head">
     <meta property="article:published_time" content="2024-07-01" />
     <meta property="article:author" content="Jayson Liang" />
-
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary" />
-    <meta
-      name="twitter:title"
-      content="Why 2024 Sucks for Junior Dev Applicants"
-    />
-    <meta
-      name="twitter:description"
-      content="Struggling to find a junior developer job in 2024? Here's why the market is tough and what you can do."
-    />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": "Why 2024 Sucks for Junior Dev Applicants",
-        "author": {
-          "@type": "Person",
-          "name": "Jayson Liang",
-          "url": "https://jaysonliang.com/"
-        },
-        "datePublished": "2024-07-01",
-        "dateModified": "2024-07-01",
-        "publisher": {
-          "@type": "Person",
-          "name": "Jayson Liang",
-          "url": "https://jaysonliang.com/"
-        },
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://jaysonliang.com/blog/why_2024_sucks_for_junior_devs.html"
-        }
-      }
-    </script>
-
-    <script is:inline data-cfasync="false">
-      (() => {
-        let saved;
-        try {
-          saved = localStorage.getItem('theme');
-        } catch {}
-        const theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
-
-  </head>
-  <body>
-    <Desktop initial="word" article={true} />
-  </body>
-</html>
+  </Fragment>
+</DesktopLayout>

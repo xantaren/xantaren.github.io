@@ -1,0 +1,76 @@
+---
+import Desktop from '../components/Desktop.astro'
+
+interface Props {
+  title: string
+  description: string
+  keywords: string
+  canonical: string
+  ogTitle?: string
+  ogDescription?: string
+  twitterDescription?: string
+  ogType?: string
+  jsonLd: Record<string, unknown>
+  initial?: 'messenger' | 'word' | 'mail'
+  article?: boolean
+}
+
+const {
+  title,
+  description,
+  keywords,
+  canonical,
+  ogTitle = title,
+  ogDescription = description,
+  twitterDescription = ogDescription,
+  ogType = 'website',
+  jsonLd,
+  initial = 'messenger',
+  article = false,
+} = Astro.props
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>{title}</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Jayson Liang, 梁晉偉" />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/img/favicon.ico" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <slot name="head" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline data-cfasync="false">
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch {}
+        const theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <Desktop initial={initial} article={article} />
+  </body>
+</html>
